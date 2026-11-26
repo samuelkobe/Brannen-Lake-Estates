@@ -100,6 +100,7 @@
  */
 
 .ble-hero__heading {
+  font-size: var(--ble-hero-h1, clamp(2.5rem, 8vw, 6rem));
   letter-spacing: -0.02em;
   text-shadow: 0 2px 32px rgba(0, 0, 0, 0.4);
   line-height: 1.05;
@@ -108,6 +109,54 @@
 .ble-hero__tagline {
   font-size: clamp(1rem, 2vw, 1.25rem);
   letter-spacing: 0.04em;
+}
+
+/* ── Desktop: compact panel anchored bottom-left ────────────────────────── */
+/*
+ * The panel sizes from the viewport's width AND height, so on shorter or
+ * mid-size screens (1024, 1440×900, 1680, 1920) it stays small and low and
+ * leaves the image/video visible. It reaches its full 48rem only on large
+ * screens like 2560×1328. The heading is capped to the panel width (cqi) and
+ * the viewport height so it stays on one line and never overpowers the panel.
+ */
+
+@media (min-width: 1024px) {
+  .ble-hero__content {
+    padding-left: max(1.5rem, 6vw);
+    padding-right: 1.5rem;
+    padding-bottom: clamp(2.5rem, 9vh, 7.5rem);
+  }
+
+  .ble-hero__glass {
+    container-type: inline-size;
+    width: clamp(30rem, min(37vw, 62vh), 48rem);
+    max-width: 100%;
+    margin-left: 0;
+    padding: clamp(1.75rem, 2.4vw, 3.5rem);
+    background: rgba(44, 40, 34, 0.16);
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  }
+
+  .ble-hero__heading {
+    font-size: min(var(--ble-hero-h1, 6rem), 13cqi, 9vh);
+    margin-bottom: 0.5rem;
+  }
+
+  .ble-hero__tagline {
+    font-size: clamp(1rem, 0.6rem + 0.5vw, 1.25rem);
+    margin-bottom: clamp(1.25rem, 3.2vh, 2.5rem);
+  }
+
+  .ble-hero__actions {
+    gap: 0.875rem;
+  }
+
+  .ble-hero__btn {
+    padding-inline: clamp(1.25rem, 1.6vw, 3rem);
+    padding-block: clamp(0.8rem, 1.6vh, 1rem);
+    letter-spacing: 0.16em;
+  }
 }
 
 /* ── Load animation — initial state ─────────────────────────────────────── */

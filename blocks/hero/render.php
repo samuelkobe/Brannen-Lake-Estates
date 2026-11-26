@@ -108,7 +108,7 @@ $img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $heading );
 			<h1
 				id="ble-hero-heading"
 				class="ble-hero__heading font-serif font-light italic text-white leading-tight mb-4 lg:mb-2"
-				style="font-size: <?= \esc_attr( $heading_size_css ); ?>;"
+				style="--ble-hero-h1: <?= \esc_attr( $heading_size_css ); ?>;"
 			>
 				<?= \esc_html( $heading ); ?>
 			</h1>
