@@ -463,6 +463,20 @@ main#main:focus {
   }
 }
 
+/* 1024–1279px: the large home-page logo, name and full menu don't fit on one
+   row, so the "Book a Tour" button got pushed off-screen. Scale them down a
+   step just for this range. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ble-header--transparent .ble-header__logo a img.ble-header__logo-img {
+    height: 6.5rem;
+  }
+
+  .ble-header--transparent .ble-header__site-name {
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+}
+
 /* Solid (scrolled or interior pages) */
 .ble-header--solid {
   background-color: var(--color-ivory);
