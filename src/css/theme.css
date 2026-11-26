@@ -1031,23 +1031,25 @@ body.scroll-locked {
 
 /* ── Admin bar adjustments ───────────────────────────────────────────────── */
 
+/* --ble-admin-offset is set by navigation/admin-bar-offset.ts to the part of
+   the admin bar still on screen (it scrolls away at 600px and narrower). */
 .admin-bar .ble-header {
-  top: 32px;
+  top: var(--ble-admin-offset, 32px);
 }
 
 @media (max-width: 782px) {
   .admin-bar .ble-header {
-    top: 46px;
+    top: var(--ble-admin-offset, 46px);
   }
 }
 
 .admin-bar .ble-header__drawer {
-  padding-top: calc(5rem + 32px);
+  padding-top: calc(5rem + var(--ble-admin-offset, 32px));
 }
 
 @media (max-width: 782px) {
   .admin-bar .ble-header__drawer {
-    padding-top: calc(5rem + 46px);
+    padding-top: calc(5rem + var(--ble-admin-offset, 46px));
   }
 }
 

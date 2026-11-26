@@ -41,12 +41,14 @@
 /* ── Minimum height ──────────────────────────────────────────────────────── */
 
 .ble-hero {
-  min-height: 72svh; /* svh accounts for mobile browser chrome */
+  /* svh accounts for mobile browser chrome. The rem floor keeps the heading,
+     tagline and buttons clear of the header in short windows. */
+  min-height: max(72svh, 34rem);
 }
 
 @media (min-width: 1024px) {
   .ble-hero {
-    min-height: 84svh;
+    min-height: max(84svh, 38rem);
   }
 }
 
@@ -303,7 +305,7 @@
 
 @media (max-width: 767px) {
   .ble-hero {
-    min-height: 100svh;
+    min-height: max(100svh, 34rem);
   }
 
   .ble-hero__bg img {

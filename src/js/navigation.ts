@@ -9,7 +9,9 @@
 import { initScrollBehavior } from './navigation/scroll-behavior'
 import { initMobileMenu } from './navigation/mobile-menu'
 import { initDropdowns } from './navigation/dropdowns'
+import { initAdminBarOffset } from './navigation/admin-bar-offset'
 
 initScrollBehavior()
 initMobileMenu()
 initDropdowns()
+initAdminBarOffset()
