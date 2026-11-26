@@ -77,6 +77,14 @@
 	}
 }
 
+/* Two packages (e.g. Elopements): a centred pair, not two of three columns */
+@media (min-width: 768px) {
+	.ble-pricing__cards:has(> li:nth-child(2):last-child) {
+		grid-template-columns: repeat(2, minmax(0, 26rem));
+		justify-content: center;
+	}
+}
+
 /* A single package (venue pages): one centred card */
 .ble-pricing__cards:has(> li:only-child) {
 	grid-template-columns: minmax(0, 26rem);
