@@ -38,6 +38,41 @@ if ( ! \function_exists( 'acf_add_local_field_group' ) ) {
 			'instructions' => 'Optional introductory paragraph.',
 		],
 		[
+			'key'           => 'field_ble_vendor_list_show',
+			'label'         => 'Show',
+			'name'          => 'show',
+			'type'          => 'radio',
+			'choices'       => [
+				'all'   => 'All vendor types',
+				'types' => 'Only selected types',
+			],
+			'default_value' => 'all',
+			'layout'        => 'horizontal',
+		],
+		[
+			'key'               => 'field_ble_vendor_list_types',
+			'label'             => 'Vendor Types',
+			'name'              => 'types',
+			'type'              => 'taxonomy',
+			'taxonomy'          => 'ble_vendor_type',
+			'field_type'        => 'checkbox',
+			'add_term'          => 0,
+			'save_terms'        => 0,
+			'load_terms'        => 0,
+			'return_format'     => 'id',
+			'multiple'          => 1,
+			'instructions'      => 'Only these types are listed, e.g. Photographer and Videographer on the Photography page.',
+			'conditional_logic' => [
+				[
+					[
+						'field'    => 'field_ble_vendor_list_show',
+						'operator' => '==',
+						'value'    => 'types',
+					],
+				],
+			],
+		],
+		[
 			'key'           => 'field_ble_vendor_list_category_order',
 			'label'         => 'Category order',
 			'name'          => 'category_order',

@@ -29,13 +29,18 @@ $body    = \get_field( 'body' );
 $category_order = \get_field( 'category_order' ) ?: 'custom';
 $vendor_order   = \get_field( 'vendor_order' ) ?: 'custom';
 
+// Optional: only selected vendor types (e.g. photographers on /photography).
+$only_types = 'types' === \get_field( 'show' )
+	? \array_filter( \array_map( 'intval', (array) ( \get_field( 'types' ) ?: [] ) ) )
+	: [];
+
 // Get all vendor type terms that have at least one vendor.
 $terms = \get_terms( [
 	'taxonomy'   => 'ble_vendor_type',
 	'hide_empty' => true,
 	'orderby'    => 'name',
 	'order'      => 'ASC',
-] );
+] + ( $only_types ? [ 'include' => $only_types ] : [] ) );
 
 // Custom category order: by each type's Display order, blanks last (A–Z).
 if ( 'custom' === $category_order && \is_array( $terms ) ) {

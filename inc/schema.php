@@ -97,7 +97,7 @@ function output_schema(): void {
 			if ( 'acf/pricing' === ( $block['blockName'] ?? '' ) && ( $catalog = build_offer_catalog( $block['attrs']['data'] ?? [] ) ) ) {
 				$graph[] = $catalog;
 			}
-			if ( 'acf/vendor-list' === ( $block['blockName'] ?? '' ) && ( $list = build_vendor_item_list() ) ) {
+			if ( 'acf/vendor-list' === ( $block['blockName'] ?? '' ) && ( $list = build_vendor_item_list( $block['attrs']['data'] ?? [] ) ) ) {
 				$graph[] = $list;
 			}
 		}
@@ -226,8 +226,13 @@ function build_offer_catalog( array $d ): ?array {
  *
  * @return array|null
  */
-function build_vendor_item_list(): ?array {
-	$vendors = \get_posts( [ 'post_type' => 'ble_vendor', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ] );
+function build_vendor_item_list( array $data = [] ): ?array {
+	$args = [ 'post_type' => 'ble_vendor', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ];
+	$only = 'types' === ( $data['show'] ?? '' ) ? \array_filter( \array_map( 'intval', (array) ( $data['types'] ?? [] ) ) ) : [];
+	if ( $only ) {
+		$args['tax_query'] = [ [ 'taxonomy' => 'ble_vendor_type', 'field' => 'term_id', 'terms' => $only ] ]; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+	}
+	$vendors = \get_posts( $args );
 	$items   = [];
 	$seen    = [];
 	foreach ( $vendors as $v ) {
@@ -256,7 +261,7 @@ function build_vendor_item_list(): ?array {
 	return [
 		'@type'           => 'ItemList',
 		'@id'             => \get_permalink() . '#vendors',
-		'name'            => 'Brannen Lake Estates preferred wedding vendors',
+		'name'            => $only ? 'Brannen Lake Estates recommended ' . \strtolower( \implode( ' and ', \array_map( static fn( $id ) => \html_entity_decode( (string) \get_term_field( 'name', $id, 'ble_vendor_type' ), ENT_QUOTES ) . 's', $only ) ) ) : 'Brannen Lake Estates preferred wedding vendors',
 		'numberOfItems'   => \count( $items ),
 		'itemListElement' => $items,
 	];
