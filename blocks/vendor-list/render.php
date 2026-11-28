@@ -62,7 +62,11 @@ if ( \is_wp_error( $terms ) || empty( $terms ) ) {
 	return;
 }
 ?>
-<section class="ble-vendor-list px-6" aria-labelledby="ble-vendor-list-heading">
+<section
+	class="ble-vendor-list px-6"
+	aria-labelledby="ble-vendor-list-heading"
+	data-ble-vendor-clicks="<?= \esc_url( \rest_url( 'ble/v1/vendor-click' ) ); ?>"
+>
 	<div class="max-w-6xl xl:max-w-7xl mx-auto">
 
 		<?php /* -- Header -------------------------------------------------- */ ?>
@@ -127,7 +131,7 @@ if ( \is_wp_error( $terms ) || empty( $terms ) ) {
 					$has_actions = $website || $booking || $instagram || $facebook || $email || $phone;
 					$new_tab     = \__( '(opens in a new tab)', 'brannen-lake-estates' );
 				?>
-				<div class="ble-vendor-list__card">
+				<div class="ble-vendor-list__card" data-ble-vendor="<?= (int) $vendor->ID; ?>" data-ble-vendor-name="<?= \esc_attr( $name ); ?>">
 					<div class="ble-vendor-list__top">
 						<div class="ble-vendor-list__avatar">
 							<?php if ( $logo_id ) : ?>
@@ -210,6 +214,7 @@ if ( \is_wp_error( $terms ) || empty( $terms ) ) {
 							<?php if ( $primary['blank'] ) : ?>target="_blank"<?php endif; ?>
 							<?php if ( $primary['rel'] ) : ?>rel="<?= \esc_attr( $primary['rel'] ); ?>"<?php endif; ?>
 							aria-label="<?= \esc_attr( $primary['aria'] ); ?>"
+							data-ble-link="<?= \esc_attr( $primary['key'] ); ?>"
 						>
 							<?= \esc_html( $primary['label'] ); ?>
 							<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><?= $icons[ $primary['key'] === 'website' || $primary['key'] === 'booking' ? 'website' : $primary['key'] ]; // phpcs:ignore ?></svg>
@@ -226,6 +231,7 @@ if ( \is_wp_error( $terms ) || empty( $terms ) ) {
 									<?php if ( $a['rel'] ) : ?>rel="<?= \esc_attr( $a['rel'] ); ?>"<?php endif; ?>
 									aria-label="<?= \esc_attr( $a['aria'] ); ?>"
 									data-tooltip="<?= \esc_attr( $a['label'] ); ?>"
+									data-ble-link="<?= \esc_attr( $a['key'] ); ?>"
 								>
 									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><?= $icons[ $a['key'] ]; // phpcs:ignore ?></svg>
 								</a>

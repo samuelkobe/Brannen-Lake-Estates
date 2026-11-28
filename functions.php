@@ -28,6 +28,7 @@ require_once get_stylesheet_directory() . '/inc/class-nav-walker.php';
 require_once get_stylesheet_directory() . '/inc/header-block.php';
 require_once get_stylesheet_directory() . '/inc/footer-block.php';
 require_once get_stylesheet_directory() . '/inc/vendors.php';
+require_once get_stylesheet_directory() . '/inc/vendor-analytics.php';
 require_once get_stylesheet_directory() . '/inc/testimonials.php';
 require_once get_stylesheet_directory() . '/inc/ics-availability.php';
 require_once get_stylesheet_directory() . '/inc/roles.php';
@@ -112,6 +113,16 @@ function enqueue_assets(): void {
 		\wp_enqueue_script_module(
 			'ble-availability-feed-view',
 			$theme_uri . '/dist/blocks/availability-feed/view.js',
+			[],
+			$version
+		);
+	}
+
+	// Vendor List — count clicks out to vendors (Vendors → Analytics).
+	if ( \has_block( 'acf/vendor-list' ) ) {
+		\wp_enqueue_script_module(
+			'ble-vendor-list-view',
+			$theme_uri . '/dist/blocks/vendor-list/view.js',
 			[],
 			$version
 		);
