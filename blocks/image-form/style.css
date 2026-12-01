@@ -567,3 +567,15 @@
 	transform: none !important;
 	transition: none !important;
 }
+
+/* Turnstile (Simple CAPTCHA plugin): CF7 leaves an empty <p> before the
+   widget, which took a 24px flex gap and pushed the widget off the field
+   edge. Hide empty paragraphs and give the widget its own full-width row. */
+.ble-image-form__form .form-wrapper > p:empty {
+	display: none;
+}
+
+.ble-image-form__form .form-wrapper > .cf7-cf-turnstile {
+	flex: 0 0 100%;
+	margin-left: 0;
+}
