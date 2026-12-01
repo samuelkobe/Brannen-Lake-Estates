@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 const REDIRECTS = [
 	'book-online' => 'availability',           // Old Wix booking page, renamed 2026-11-19.
 	'contact-2'   => 'contact-us',             // Old Wix contact page slug.
+	'venue/runaway-barn' => 'venue/the-runaway-barn', // Venue slug renamed 2026-12-01.
 	// Old Wix package ZIP downloads -> the new package PDFs.
 	'_files/archives/2c201d_e3f2dafd70b64dfbb395be618ef494de.zip' => 'wp-content/uploads/2026/11/brannen-lake-estates-find-us-in-the-forest.pdf',
 	'_files/archives/2c201d_099cd212b9574a0cb0d6c1c5d3b1e179.zip' => 'wp-content/uploads/2026/11/brannen-lake-estates-lakeside-love-story.pdf',
