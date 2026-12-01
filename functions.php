@@ -35,6 +35,7 @@ require_once get_stylesheet_directory() . '/inc/roles.php';
 require_once get_stylesheet_directory() . '/inc/redirects.php';
 require_once get_stylesheet_directory() . '/inc/marketing-links.php';
 require_once get_stylesheet_directory() . '/inc/comments.php';
+require_once get_stylesheet_directory() . '/inc/form-spam.php';
 
 /**
  * Enqueue compiled theme assets and block view scripts.
