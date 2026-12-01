@@ -5,7 +5,7 @@
  * Admin-only (Administrators and the Owner role, via edit_theme_options).
  * Nothing is output on the public site. Page addresses are looked up from
  * the real pages so the links stay right if a slug changes; the domain is
- * the live one, since these links are only ever pasted outside the site.
+ * the site's own primary domain.
  *
  * @package WebOk\BrannenLakeEstates
  */
@@ -16,7 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const MARKETING_LINKS_DOMAIN = 'https://www.brannenlakeestates.ca';
+/**
+ * Domain for the links: the site's own address, so they always match the
+ * primary domain (a redirect from www to the bare domain drops the ?utm tags).
+ */
+function marketing_links_domain(): string {
+	return \untrailingslashit( \home_url() );
+}
 
 /**
  * Register the admin page.
@@ -56,7 +62,7 @@ function marketing_page_path( string $slug ): ?string {
  */
 function marketing_link( string $slug, array $params ): ?string {
 	$path = marketing_page_path( $slug );
-	return $path ? MARKETING_LINKS_DOMAIN . $path . '?' . \http_build_query( $params, '', '&' ) : null;
+	return $path ? marketing_links_domain() . $path . '?' . \http_build_query( $params, '', '&' ) : null;
 }
 
 /**
