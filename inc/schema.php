@@ -254,6 +254,10 @@ function build_vendor_item_list( array $data = [] ): ?array {
 		if ( $url ) {
 			$biz['url'] = $url;
 		}
+		$logo = \get_post_meta( $v->ID, 'logo', true );
+		if ( $logo && ( $img = \wp_get_attachment_image_url( (int) $logo, 'medium' ) ) ) {
+			$biz['image'] = $img;
+		}
 		if ( $tel = \get_field( 'phone', $v->ID ) ) {
 			$biz['telephone'] = $tel;
 		}
