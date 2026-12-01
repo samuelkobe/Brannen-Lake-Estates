@@ -75,7 +75,10 @@ if ( prefersReducedMotion ) {
 				// Only apply when the hero is in or near the viewport.
 				if ( rect.bottom < 0 || rect.top > window.innerHeight ) return
 
-				const offset = relativeScroll * 0.4
+				// Never shift above the section's own top: a banner that starts below
+				// the fixed header has a negative relativeScroll at scrollY 0, which
+				// pulled the image up and left a gap above the next block.
+				const offset = Math.max( 0, relativeScroll ) * 0.4
 				layer.style.transform = `translateY(${offset}px)`
 			} )
 
