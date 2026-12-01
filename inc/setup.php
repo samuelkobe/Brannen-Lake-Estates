@@ -32,6 +32,7 @@ function setup(): void {
 	// Without this, Tailwind utilities and block-specific CSS have no effect
 	// in the editor preview (WP 6.x renders blocks inside an iframe).
 	\add_editor_style( 'dist/assets/css/theme.css' );
+	\add_editor_style( 'assets/css/editor-layout.css' );
 	\add_editor_style( 'blocks/hero/style.css' );
 	\add_editor_style( 'blocks/welcome-intro/style.css' );
 	\add_editor_style( 'blocks/venue-cards/style.css' );

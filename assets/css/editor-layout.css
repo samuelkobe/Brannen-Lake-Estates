@@ -1,0 +1,14 @@
+/*
+ * Block editor only: match the front-end widths.
+ *
+ * On the site, page content uses the "default" (unconstrained) layout from
+ * templates/page-hero.html, so each ACF block sets its own width
+ * (max-w-6xl etc.). In the editor, post content gets theme.json's
+ * root layout width (contentSize 720px), which squeezed every ACF block
+ * without align:full to 720px. Let them size themselves, as on the site.
+ */
+.is-layout-constrained > [class*="wp-block-acf-"]:not(.alignfull):not(.alignwide),
+.is-root-container > [class*="wp-block-acf-"]:not(.alignfull):not(.alignwide),
+.is-root-container.is-root-container > .wp-block[class*="wp-block-acf-"]:not(.alignfull):not(.alignwide) {
+	max-width: none;
+}
