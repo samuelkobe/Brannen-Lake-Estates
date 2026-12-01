@@ -19,6 +19,8 @@ $address       = \get_field( 'address' );
 $phone         = \get_field( 'phone' );
 $phone_display = \get_field( 'phone_display' );
 $email         = \get_field( 'email' );
+$review_url    = \get_field( 'review_url' );
+$review_label  = \get_field( 'review_label' ) ?: \__( 'Leave us a Google review', 'brannen-lake-estates' );
 
 if ( ! $map_embed_url ) {
 	return;
@@ -29,7 +31,7 @@ if ( ! $map_embed_url ) {
 		<div class="ble-contact-details__grid">
 
 			<?php /* ── NAP details (left) ────────────────────────────────────── */ ?>
-			<?php if ( $address || $phone || $email ) : ?>
+			<?php if ( $address || $phone || $email || $review_url ) : ?>
 			<div class="ble-contact-details__info" data-ble-reveal>
 
 				<h3 class="ble-contact-details__heading font-serif font-light italic text-charcoal leading-tight">
@@ -65,6 +67,17 @@ if ( ! $map_embed_url ) {
 					</svg>
 					<a href="mailto:<?= \esc_attr( $email ); ?>" class="ble-contact-details__link">
 						<?= \esc_html( $email ); ?>
+					</a>
+				</div>
+				<?php endif; ?>
+
+				<?php if ( $review_url ) : ?>
+				<div class="ble-contact-details__item">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+					</svg>
+					<a href="<?= \esc_url( $review_url ); ?>" class="ble-contact-details__link" target="_blank" rel="noopener noreferrer" aria-label="<?= \esc_attr( $review_label . ' ' . \__( '(opens in a new tab)', 'brannen-lake-estates' ) ); ?>">
+						<?= \esc_html( $review_label ); ?>
 					</a>
 				</div>
 				<?php endif; ?>

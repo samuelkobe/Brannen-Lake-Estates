@@ -60,6 +60,21 @@ if ( ! \function_exists( 'acf_add_local_field_group' ) ) {
 			'type'         => 'email',
 			'instructions' => 'Displayed email and used for the mailto: link.',
 		],
+		[
+			'key'          => 'field_ble_contact_details_review_url',
+			'label'        => 'Google review link',
+			'name'         => 'review_url',
+			'type'         => 'url',
+			'instructions' => 'Optional. The "Ask for reviews" link from the Google Business Profile, e.g. https://g.page/r/…/review. Shown as a star line under the email.',
+		],
+		[
+			'key'           => 'field_ble_contact_details_review_label',
+			'label'         => 'Review link text',
+			'name'          => 'review_label',
+			'type'          => 'text',
+			'default_value' => 'Leave us a Google review',
+			'placeholder'   => 'Leave us a Google review',
+		],
 	],
 	'location' => [
 		[
