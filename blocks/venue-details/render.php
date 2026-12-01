@@ -95,7 +95,7 @@ $type_icons = [
 $venue_schema = [
 	'@context'   => 'https://schema.org',
 	'@type'      => 'EventVenue',
-	'@id'        => \home_url( '/' . sanitize_title( $venue_name ) . '/#venue' ),
+	'@id'        => \get_permalink() . '#venue',
 	'name'       => $venue_name . ' at Brannen Lake Estates',
 	'url'        => \get_permalink(),
 	'maximumAttendeeCapacity' => (int) $capacity,
@@ -113,9 +113,7 @@ $venue_schema = [
 		'longitude' => '-124.06534862458074',
 	],
 	'containedInPlace' => [
-		'@type' => 'EventVenue',
-		'@id'   => \home_url( '/#venue' ),
-		'name'  => 'Brannen Lake Estates',
+		'@id' => \home_url( '/#business' ), // The site-wide EventVenue/LocalBusiness node in inc/schema.php.
 	],
 ];
 

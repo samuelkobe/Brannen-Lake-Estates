@@ -199,6 +199,12 @@ function build_offer_catalog( array $d ): ?array {
 			if ( ! $from ) {
 				$offer['price'] = (float) $price;
 			}
+			// Hourly prices (e.g. "+ GST per hour"): say so, so it isn't read as a flat fee.
+			if ( \stripos( (string) ( $d[ $k . 'price_note' ] ?? '' ), 'hour' ) !== false ) {
+				$offer['priceSpecification']['@type']             = 'UnitPriceSpecification';
+				$offer['priceSpecification']['unitCode']          = 'HUR';
+				$offer['priceSpecification']['referenceQuantity'] = [ '@type' => 'QuantitativeValue', 'value' => 1, 'unitCode' => 'HUR' ];
+			}
 			if ( ! empty( $d[ $k . 'description' ] ) ) {
 				$offer['description'] = \wp_strip_all_tags( (string) $d[ $k . 'description' ] );
 			}
@@ -241,7 +247,9 @@ function build_vendor_item_list( array $data = [] ): ?array {
 			continue; // Same business listed under two types.
 		}
 		$seen[ $name ] = true;
-		$biz = [ '@type' => 'LocalBusiness', 'name' => $name ];
+		// Organization, not LocalBusiness: Google validates every LocalBusiness on a
+		// page for a street address, which vendor cards don't carry.
+		$biz = [ '@type' => 'Organization', 'name' => $name ];
 		$url = \get_field( 'website', $v->ID ) ?: \get_field( 'instagram', $v->ID ) ?: \get_field( 'facebook', $v->ID );
 		if ( $url ) {
 			$biz['url'] = $url;
