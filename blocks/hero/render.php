@@ -17,6 +17,7 @@ $heading         = \get_field( 'heading' );
 $heading_size    = \get_field( 'heading_size' );
 $tagline         = \get_field( 'tagline' );
 $image           = \get_field( 'background_image' );
+$image_mobile    = \get_field( 'background_image_mobile' );
 $video           = \get_field( 'background_video' );
 $video_plays     = \get_field( 'video_plays' );
 $video_plays     = ( null === $video_plays || '' === $video_plays ) ? 2 : \max( 0, (int) $video_plays );
@@ -59,35 +60,57 @@ $img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $heading );
 // shown at the viewport height times that ratio, and wider than 100vw.
 // Built by hand (not wp_get_attachment_image) so plugin attribute filters,
 // such as Media Focus Point's object-position, don't change the hero's crop.
-$img_id     = ! empty( $image['ID'] ) ? (int) $image['ID'] : 0;
-$img_srcset = $img_id ? \wp_get_attachment_image_srcset( $img_id, 'full' ) : '';
-$img_sizes  = '100vw';
-if ( ! empty( $image['width'] ) && ! empty( $image['height'] ) ) {
-	$img_w     = (int) $image['width'];
-	$img_h     = (int) $image['height'];
-	$img_sizes = \sprintf( '(max-aspect-ratio: %d/%d) %svh, 100vw', $img_w, $img_h, \round( 100 * $img_w / $img_h ) );
-}
+$hero_srcset = static function ( $img ): string {
+	return ! empty( $img['ID'] ) ? (string) \wp_get_attachment_image_srcset( (int) $img['ID'], 'full' ) : '';
+};
+$hero_sizes = static function ( $img ): string {
+	if ( empty( $img['width'] ) || empty( $img['height'] ) ) {
+		return '100vw';
+	}
+	$w = (int) $img['width'];
+	$h = (int) $img['height'];
+	return \sprintf( '(max-aspect-ratio: %d/%d) %svh, 100vw', $w, $h, \round( 100 * $w / $h ) );
+};
+
+$img_srcset = $image ? $hero_srcset( $image ) : '';
+$img_sizes  = $image ? $hero_sizes( $image ) : '100vw';
+
+// Optional portrait image for viewports held upright (phones, portrait
+// tablets). A landscape photo has to be downloaded far wider than the screen
+// to cover a tall viewport; a portrait crop covers it at a fraction of the size.
+$has_mobile    = $image && ! empty( $image_mobile['url'] );
+$mobile_media  = '(orientation: portrait)';
+$mobile_srcset = $has_mobile ? $hero_srcset( $image_mobile ) : '';
+$mobile_sizes  = $has_mobile ? $hero_sizes( $image_mobile ) : '';
 
 // Preload the first hero image from <head>, on desktop only. Block templates
 // render before wp_head runs, so hooking it from here still lands in <head>.
 // Desktop only: there the image is the Largest Contentful Paint. On phones
 // Chrome skips a full-screen image for LCP and the H1 counts instead, so an
 // early high-priority image download would only compete with CSS and fonts.
+// With a mobile image, a portrait desktop-width screen gets that one instead,
+// so the preload is limited to landscape.
 if ( $image && empty( $is_preview ) && ! \did_action( 'wp_head' ) && empty( $GLOBALS['ble_hero_preloaded'] ) ) {
 	$preload_url    = $image['url'];
 	$preload_srcset = $img_srcset;
+	$preload_media  = $has_mobile ? '(min-width: 1024px) and (orientation: landscape)' : '(min-width: 1024px)';
 	\add_action(
 		'wp_head',
-		static function () use ( $preload_url, $preload_srcset, $img_sizes ): void {
+		static function () use ( $preload_url, $preload_srcset, $img_sizes, $preload_media ): void {
 			if ( $preload_srcset ) {
 				\printf(
-					'<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high" media="(min-width: 1024px)" />' . "\n",
+					'<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high" media="%s" />' . "\n",
 					\esc_url( $preload_url ),
 					\esc_attr( $preload_srcset ),
-					\esc_attr( $img_sizes )
+					\esc_attr( $img_sizes ),
+					\esc_attr( $preload_media )
 				);
 			} else {
-				\printf( '<link rel="preload" as="image" href="%s" fetchpriority="high" media="(min-width: 1024px)" />' . "\n", \esc_url( $preload_url ) );
+				\printf(
+					'<link rel="preload" as="image" href="%s" fetchpriority="high" media="%s" />' . "\n",
+					\esc_url( $preload_url ),
+					\esc_attr( $preload_media )
+				);
 			}
 		},
 		1
@@ -104,6 +127,22 @@ if ( $image && empty( $is_preview ) && ! \did_action( 'wp_head' ) && empty( $GLO
 	<?php /* ── Background image ──────────────────────────────────────────── */ ?>
 	<div class="ble-hero__bg absolute inset-0" aria-hidden="true" data-ble-parallax>
 		<?php if ( $image ) : ?>
+		<?php if ( $has_mobile ) : ?>
+		<picture>
+			<source
+				media="<?= \esc_attr( $mobile_media ); ?>"
+				<?php if ( $mobile_srcset ) : ?>
+				srcset="<?= \esc_attr( $mobile_srcset ); ?>"
+				sizes="<?= \esc_attr( $mobile_sizes ); ?>"
+				<?php else : ?>
+				srcset="<?= \esc_url( $image_mobile['url'] ); ?>"
+				<?php endif; ?>
+				<?php if ( ! empty( $image_mobile['width'] ) && ! empty( $image_mobile['height'] ) ) : ?>
+				width="<?= \esc_attr( (string) $image_mobile['width'] ); ?>"
+				height="<?= \esc_attr( (string) $image_mobile['height'] ); ?>"
+				<?php endif; ?>
+			/>
+		<?php endif; ?>
 		<img
 			src="<?= \esc_url( $image['url'] ); ?>"
 			<?php if ( $img_srcset ) : ?>
@@ -118,6 +157,9 @@ if ( $image && empty( $is_preview ) && ! \did_action( 'wp_head' ) && empty( $GLO
 			width="<?= \esc_attr( $image['width'] ?? '' ); ?>"
 			height="<?= \esc_attr( $image['height'] ?? '' ); ?>"
 		/>
+		<?php if ( $has_mobile ) : ?>
+		</picture>
+		<?php endif; ?>
 		<?php endif; ?>
 		<?php
 		/*

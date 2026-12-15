@@ -70,6 +70,11 @@
   will-change: transform;
 }
 
+.ble-hero__bg picture {
+  /* Optional mobile image wrapper: let the <img> size against .ble-hero__bg. */
+  display: contents;
+}
+
 .ble-hero__bg img {
   display: block;
   width: 100%;

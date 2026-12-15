@@ -56,6 +56,15 @@ if ( ! \function_exists( 'acf_add_local_field_group' ) ) {
 			'instructions'  => 'Required. Full-bleed hero image, minimum 1920×1080. Always used on phones and tablets, and on desktop while a video loads. Write descriptive alt text, it\'s indexed.',
 		],
 		[
+			'key'           => 'field_ble_hero_bg_image_mobile',
+			'label'         => 'Mobile Image (portrait, optional)',
+			'name'          => 'background_image_mobile',
+			'type'          => 'image',
+			'return_format' => 'array',
+			'preview_size'  => 'medium',
+			'instructions'  => 'Optional, but recommended for speed. A portrait crop (e.g. 1000×1500, 2:3) shown on phones and tablets held upright, which otherwise download the full landscape image. Leave empty to use the Background Image everywhere. Alt text comes from the Background Image.',
+		],
+		[
 			'key'           => 'field_ble_hero_bg_video',
 			'label'         => 'Background Video (desktop only)',
 			'name'          => 'background_video',
