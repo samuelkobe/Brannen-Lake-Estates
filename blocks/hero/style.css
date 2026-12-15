@@ -164,21 +164,29 @@
 /* ── Load animation — initial state ─────────────────────────────────────── */
 /*
  * The glass container fades and lifts in on page load.
- * view.js adds .is-loaded to the section after a short delay,
- * giving the image time to begin rendering first.
+ *
+ * This is a pure CSS animation, not a class added by view.js. The H1 is the
+ * page's Largest Contentful Paint on phones (Chrome skips the full-screen
+ * background image as LCP), and text held at opacity 0 until a script runs
+ * doesn't count until that script has loaded. A CSS animation starts at
+ * first paint, so the heading counts straight away and looks the same.
+ * It starts at opacity 0.01, not 0: Chrome never counts an element that is
+ * painted at exactly 0, even once it fades in.
  */
 
 .ble-hero__glass {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 1.1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s,
-    transform 1.1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s;
+  animation: ble-hero-glass-in 1.1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s both;
 }
 
-.ble-hero[data-ble-hero].is-loaded .ble-hero__glass {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes ble-hero-glass-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────────────── */
@@ -370,7 +378,7 @@
   .ble-hero__glass {
     opacity: 1;
     transform: none;
-    transition: none;
+    animation: none;
   }
 
   .ble-hero__bg {
@@ -422,6 +430,7 @@
   opacity: 1 !important;
   transform: none !important;
   transition: none !important;
+  animation: none !important;
 }
 
 /* Ensure button colours survive editor resets */

@@ -2,8 +2,9 @@
  * Hero — view script.
  *
  * Three behaviours:
- *   1. Load fade-in: adds .is-loaded to the hero section shortly after
- *      DOMContentLoaded, triggering the CSS glass container reveal.
+ *   1. Adds .is-loaded to the hero section after DOMContentLoaded. The glass
+ *      fade-in itself is a CSS animation in style.css (so the H1 counts for
+ *      LCP without waiting on this script); the class is kept as a hook.
  *   2. Parallax: translates the background image layer at 0.4× scroll
  *      speed, creating depth without aggressive movement.
  *   3. Scroll-down arrow: on mobile, a circled chevron scrolls smoothly

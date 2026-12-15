@@ -52,6 +52,21 @@ if ( ! $heading || empty( $items ) ) {
 				$link  = $item['link'] ?? null;
 				$tag   = ! empty( $link['url'] ) ? 'a' : 'div';
 				$img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $title );
+				// Responsive sources: phones were downloading the full upload (up to 830 KB).
+				$img_srcset = ! empty( $image['ID'] ) ? \wp_get_attachment_image_srcset( (int) $image['ID'], 'full' ) : '';
+				// The frame is 3:4 and object-cover, so a landscape photo is shown
+				// wider than the card: scale the slot widths by how much it overflows.
+				$img_scale = 1;
+				if ( ! empty( $image['width'] ) && ! empty( $image['height'] ) ) {
+					$img_scale = \max( 1, ( 4 / 3 ) * (int) $image['width'] / (int) $image['height'] );
+				}
+				$img_sizes = \sprintf(
+					'(min-width: 1536px) %1$dpx, (min-width: 1024px) %2$svw, (min-width: 640px) %3$svw, calc((100vw - 3rem) * %4$s)',
+					(int) \ceil( 330 * $img_scale ),
+					\round( 25 * $img_scale, 1 ),
+					\round( 50 * $img_scale, 1 ),
+					\round( $img_scale, 3 )
+				);
 			?>
 
 			<<?= $tag; ?>
@@ -72,11 +87,23 @@ if ( ! $heading || empty( $items ) ) {
 				<div class="ble-venue-cards__image-wrap">
 					<img
 						src="<?= \esc_url( $image['url'] ); ?>"
+						<?php if ( $img_srcset ) : ?>
+						srcset="<?= \esc_attr( $img_srcset ); ?>"
+						sizes="<?= \esc_attr( $img_sizes ); ?>"
+						<?php endif; ?>
 						alt="<?= \esc_attr( $img_alt ); ?>"
 						class="ble-venue-cards__image"
 						loading="lazy"
+						decoding="async"
+						<?php
+						// WordPress turns a lazy image with a width attribute into
+						// sizes="auto", which uses the card's width. That's too small for
+						// a landscape photo cropped into the 3:4 frame, so leave width and
+						// height off those (the frame's aspect-ratio already sizes the box).
+						if ( $img_scale <= 1 ) : ?>
 						width="<?= \esc_attr( $image['width'] ?? '' ); ?>"
 						height="<?= \esc_attr( $image['height'] ?? '' ); ?>"
+						<?php endif; ?>
 					/>
 				</div>
 				<?php endif; ?>

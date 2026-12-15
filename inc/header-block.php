@@ -57,9 +57,15 @@ function render_header_block(): string {
 					<?php
 					$logo_id = \get_theme_mod( 'custom_logo' );
 					if ( $logo_id ) {
+						// sizes matches the CSS heights (4rem, 6.5rem, 10rem) so phones
+						// get the 150px file, not 768px. fetchpriority auto stops the
+						// logo competing with the hero for bandwidth (WordPress gives
+						// the first image on the page "high" by default).
 						echo \wp_get_attachment_image( $logo_id, 'medium', false, [
-							'class'   => 'ble-header__logo-img',
-							'loading' => 'eager',
+							'class'         => 'ble-header__logo-img',
+							'loading'       => 'eager',
+							'fetchpriority' => 'auto',
+							'sizes'         => '(min-width: 1280px) 160px, (min-width: 1024px) 104px, 64px',
 						] );
 					}
 					?>

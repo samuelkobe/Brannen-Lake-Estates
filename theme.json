@@ -70,14 +70,14 @@
 							"fontWeight": "300 700",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/CormorantGaramond-VariableFont_wght.ttf" ]
+							"src": [ "file:./assets/fonts/CormorantGaramond-VariableFont_wght.woff2" ]
 						},
 						{
 							"fontFamily": "Cormorant Garamond",
 							"fontWeight": "300 700",
 							"fontStyle": "italic",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/CormorantGaramond-Italic-VariableFont_wght.ttf" ]
+							"src": [ "file:./assets/fonts/CormorantGaramond-Italic-VariableFont_wght.woff2" ]
 						}
 					]
 				},
@@ -91,14 +91,14 @@
 							"fontWeight": "100 900",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/DMSans-VariableFont_opsz,wght.ttf" ]
+							"src": [ "file:./assets/fonts/DMSans-VariableFont_opsz,wght.woff2" ]
 						},
 						{
 							"fontFamily": "DM Sans",
 							"fontWeight": "100 900",
 							"fontStyle": "italic",
 							"fontDisplay": "swap",
-							"src": [ "file:./assets/fonts/DMSans-Italic-VariableFont_opsz,wght.ttf" ]
+							"src": [ "file:./assets/fonts/DMSans-Italic-VariableFont_opsz,wght.woff2" ]
 						}
 					]
 				}

@@ -52,6 +52,48 @@ $hero_extra = ! empty( $is_preview ) ? ' is-loaded' : '';
 
 // Use the image alt text from ACF if set; fall back to the heading as context.
 $img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $heading );
+
+// Responsive sources so phones get a phone-sized file, not the full upload.
+// The image is object-cover over a full-height section, so on a viewport
+// narrower than the image's own aspect ratio (any phone in portrait) it's
+// shown at the viewport height times that ratio, and wider than 100vw.
+// Built by hand (not wp_get_attachment_image) so plugin attribute filters,
+// such as Media Focus Point's object-position, don't change the hero's crop.
+$img_id     = ! empty( $image['ID'] ) ? (int) $image['ID'] : 0;
+$img_srcset = $img_id ? \wp_get_attachment_image_srcset( $img_id, 'full' ) : '';
+$img_sizes  = '100vw';
+if ( ! empty( $image['width'] ) && ! empty( $image['height'] ) ) {
+	$img_w     = (int) $image['width'];
+	$img_h     = (int) $image['height'];
+	$img_sizes = \sprintf( '(max-aspect-ratio: %d/%d) %svh, 100vw', $img_w, $img_h, \round( 100 * $img_w / $img_h ) );
+}
+
+// Preload the first hero image from <head>, on desktop only. Block templates
+// render before wp_head runs, so hooking it from here still lands in <head>.
+// Desktop only: there the image is the Largest Contentful Paint. On phones
+// Chrome skips a full-screen image for LCP and the H1 counts instead, so an
+// early high-priority image download would only compete with CSS and fonts.
+if ( $image && empty( $is_preview ) && ! \did_action( 'wp_head' ) && empty( $GLOBALS['ble_hero_preloaded'] ) ) {
+	$preload_url    = $image['url'];
+	$preload_srcset = $img_srcset;
+	\add_action(
+		'wp_head',
+		static function () use ( $preload_url, $preload_srcset, $img_sizes ): void {
+			if ( $preload_srcset ) {
+				\printf(
+					'<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s" fetchpriority="high" media="(min-width: 1024px)" />' . "\n",
+					\esc_url( $preload_url ),
+					\esc_attr( $preload_srcset ),
+					\esc_attr( $img_sizes )
+				);
+			} else {
+				\printf( '<link rel="preload" as="image" href="%s" fetchpriority="high" media="(min-width: 1024px)" />' . "\n", \esc_url( $preload_url ) );
+			}
+		},
+		1
+	);
+	$GLOBALS['ble_hero_preloaded'] = true;
+}
 ?>
 <section
 	class="ble-hero relative w-full min-h-screen flex items-end overflow-hidden<?= \esc_attr( $hero_extra ); ?>"
@@ -64,10 +106,15 @@ $img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $heading );
 		<?php if ( $image ) : ?>
 		<img
 			src="<?= \esc_url( $image['url'] ); ?>"
+			<?php if ( $img_srcset ) : ?>
+			srcset="<?= \esc_attr( $img_srcset ); ?>"
+			sizes="<?= \esc_attr( $img_sizes ); ?>"
+			<?php endif; ?>
 			alt="<?= \esc_attr( $img_alt ); ?>"
 			class="w-full h-full object-cover object-center"
 			loading="eager"
 			fetchpriority="high"
+			decoding="async"
 			width="<?= \esc_attr( $image['width'] ?? '' ); ?>"
 			height="<?= \esc_attr( $image['height'] ?? '' ); ?>"
 		/>
@@ -77,7 +124,8 @@ $img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $heading );
 		 * Optional desktop video. No <source> is output: view.js adds it only on
 		 * screens 1024px+ (and not with reduced motion or Data Saver), so phones
 		 * and tablets never download the file. The image above stays underneath
-		 * as the poster and fallback; the video fades in once it's playing.
+		 * as the fallback; the video fades in once it's playing. No poster
+		 * attribute: it would make phones fetch the full-size image as well.
 		 */
 		if ( ! empty( $video['url'] ) && empty( $is_preview ) ) : ?>
 		<video
@@ -90,7 +138,6 @@ $img_alt = ! empty( $image['alt'] ) ? $image['alt'] : \esc_attr( $heading );
 			disableremoteplayback
 			aria-hidden="true"
 			tabindex="-1"
-			<?php if ( $image ) : ?>poster="<?= \esc_url( $image['url'] ); ?>"<?php endif; ?>
 			data-ble-hero-video
 			data-plays="<?= \esc_attr( (string) $video_plays ); ?>"
 			data-src="<?= \esc_url( $video['url'] ); ?>"
